@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Dark Maze Explorer</title>
+    <!-- Gunakan CSS yang sama dengan file game Anda -->
+    <link rel="stylesheet" href="style.css"> 
+    <style>
+        /* CSS Khusus Admin Panel */
+        body { background: #0f172a; padding: 1rem; }
+        .admin-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #1e293b;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+        .admin-header { text-align: center; margin-bottom: 2rem; border-bottom: 2px solid #374151; padding-bottom: 1rem;color: white; }
+        .admin-header h1 { font-size: 2.5rem; }
+        .btn-back { display: inline-block; margin-bottom: 2rem; }
+        .tab-container { margin-bottom: 2rem; }
+        .tab-buttons { display: flex; gap: 1rem; border-bottom: 2px solid #4b5563; }
+        .tab-button {
+            background: #374151;
+            color: #d1d5db;
+            border: none;
+            padding: 1rem 2rem;
+            cursor: pointer;
+            border-radius: 0.5rem 0.5rem 0 0;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: background 0.3s, color 0.3s;
+        }
+        .tab-button.active { background: #3b82f6; color: white; }
+        .tab-content { display: none; padding: 2rem; background: #334155; border-radius: 0 0.5rem 0.5rem 0.5rem; }
+        .tab-content.active { display: block; animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Form Styles */
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .form-group { margin-bottom: 1rem; }
+        .form-group.full-width { grid-column: 1 / -1; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: bold; color: #e5e7eb; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            border: 1px solid #4b5563;
+            background: #1f2937;
+            color: white;
+            font-size: 1rem;
+        }
+        .answer-option-group { display: flex; align-items: center; gap: 1rem; }
+        .answer-option-group input[type="radio"] { width: auto; }
+        .btn-submit { width: 100%; margin-top: 1rem; padding: 1rem; font-size: 1.2rem; border-radius: 10px; }
+
+        /* --- TAMBAHAN: Style untuk input gambar dan preview --- */
+        .image-upload-group {
+            border: 1px dashed #4b5563;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        .image-upload-group:hover {
+            border-color: #6b7280;
+        }
+        #image-upload {
+            display: none;
+        }
+        .image-upload-label {
+            font-size: 1rem;
+            color: #9ca3af;
+        }
+        #image-preview {
+            max-width: 100%;
+            max-height: 200px;
+            margin-top: 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid #4b5563;
+            display: none; /* Sembunyikan dulu */
+        }
+
+
+        /* List Styles */
+        .list-container { max-height: 500px; overflow-y: auto; border: 1px solid #4b5563; border-radius: 0.5rem; }
+        .list-item {
+            background: #1f2937;
+            padding: 1rem;
+            border-bottom: 1px solid #374151;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start; /* Ubah ke flex-start untuk align dengan gambar */
+            gap: 1rem;
+        }
+        .list-item:last-child { border-bottom: none; }
+        .item-details { flex-grow: 1; }
+        .item-details p { margin: 0.25rem 0; color: white;}
+        .item-details img { /* Style untuk gambar di daftar soal */
+            max-width: 150px;
+            max-height: 100px;
+            border-radius: 0.25rem;
+            margin-top: 0.5rem;
+            border: 1px solid #4b5563;
+        }
+        .btn-delete { background: #dc2626; color: white; border: none; padding: 0.5rem 1rem; border-radius: 0.5rem; cursor: pointer; font-size: 0.9rem; }
+        .btn-delete:hover { background: #b91c1c; }
+    </style>
+</head>
+<body>
+
+<div class="admin-container">
+    <div class="admin-header">
+        <h1>🛠️ Admin Panel</h1>
+        <p>Kelola Soal untuk Game Dark Maze Explorer</p>
+    </div>
+
+    <a href="index.html" class="btn-back btn" style="color: #d1d5db;">⬅️ Kembali ke Game</a>
+
+    <div class="tab-container">
+        <div class="tab-buttons">
+            <!-- --- MODIFIKASI: Hapus tab Kelola Leaderboard --- -->
+            <button class="tab-button active" onclick="showTab('questions')">📝 Kelola Soal</button>
+        </div>
+
+        <!-- Tab Kelola Soal -->
+        <div id="questions-tab" class="tab-content active">
+            <h2 style="text-decoration: underline; color: #d1d5db;">Tambah Soal Baru</h2>
+            <form id="question-form">
+                <div class="form-group full-width">
+                    <label for="question-text">Teks Soal:</label>
+                    <textarea id="question-text" rows="3" required></textarea>
+                </div>
+                <!-- --- TAMBAHAN: Input untuk Gambar --- -->
+                <div class="form-group full-width">
+                    <label for="image-upload" class="image-upload-group">
+                        <span class="image-upload-label">Klik untuk unggah gambar (opsional)</span>
+                        <input type="file" id="image-upload" accept="image/*">
+                    </label>
+                    <img id="image-preview" src="" alt="Image Preview">
+                    <!-- Input tersembunyi untuk menyimpan data Base64 -->
+                    <input type="hidden" id="image-data">
+                </div>
+                <div class="form-group">
+                    <label for="level-req">Batas Level Minimal (muncul dari level ini ke atas):</label>
+                    <input type="number" id="level-req" min="1" max="10" required>
+                </div>
+                <div class="form-group full-width">
+                    <label>Pilihan Jawaban (pilih salah satu yang benar):</label>
+                    <div class="answer-option-group">
+                        <input type="radio" name="correct-answer" value="0" id="answer-0" required>
+                        <input type="text" class="answer-input" placeholder="Jawaban 1" required>
+                    </div>
+                    <div class="answer-option-group">
+                        <input type="radio" name="correct-answer" value="1" id="answer-1">
+                        <input type="text" class="answer-input" placeholder="Jawaban 2" required>
+                    </div>
+                    <div class="answer-option-group">
+                        <input type="radio" name="correct-answer" value="2" id="answer-2">
+                        <input type="text" class="answer-input" placeholder="Jawaban 3" required>
+                    </div>
+                    <div class="answer-option-group">
+                        <input type="radio" name="correct-answer" value="3" id="answer-3">
+                        <input type="text" class="answer-input" placeholder="Jawaban 4" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit btn btn-green">➕ Tambah Soal</button>
+            </form>
+
+            <h2 style="margin-top: 2rem; color: white;">Daftar Soal Kustom (<span id="question-count">0</span>)</h2>
+            <div id="questions-list" class="list-container">
+                <!-- Daftar soal akan dimuat di sini -->
+            </div>
+        </div>
+
+        <!-- --- MODIFIKASI: Hapus Tab Kelola Leaderboard --- -->
+    </div>
+</div>
+
+<script>
+    // --- Kunci localStorage (sama dengan di game.js) ---
+    const QUESTIONS_KEY = 'customMazeQuestions';
+    // --- MODIFIKASI: Hapus LEADERBOARD_KEY karena tidak lagi digunakan ---
+    // const LEADERBOARD_KEY = 'mazeLeaderboard';
+
+    // --- Fungsi Tab ---
+    function showTab(tabName) {
+        // Karena hanya ada satu tab, fungsi ini tidak lagi melakukan apa-apa, tapi dibiarkan agar tidak error
+        // Jika di masa depan ada tab lain, Anda bisa mengaktifkannya kembali.
+        // document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+        // document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+        // document.getElementById(`${tabName}-tab`).classList.add('active');
+        // event.target.classList.add('active');
+    }
+
+    // --- TAMBAHAN: Fungsi untuk menangani upload gambar ---
+    function handleImageUpload(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const imageData = e.target.result;
+                const preview = document.getElementById('image-preview');
+                const dataInput = document.getElementById('image-data');
+                
+                preview.src = imageData;
+                preview.style.display = 'block';
+                dataInput.value = imageData;
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+
+    // --- Fungsi Manajemen Soal ---
+    function loadQuestions() {
+        const data = localStorage.getItem(QUESTIONS_KEY);
+        return data ? JSON.parse(data) : [];
+    }
+
+    function saveQuestions(questions) {
+        localStorage.setItem(QUESTIONS_KEY, JSON.stringify(questions));
+    }
+
+    function displayQuestions() {
+        const questions = loadQuestions();
+        const listContainer = document.getElementById('questions-list');
+        const countSpan = document.getElementById('question-count');
+        
+        countSpan.textContent = questions.length;
+
+        if (questions.length === 0) {
+            listContainer.innerHTML = '<p style="padding: 1rem; text-align: center;">Belum ada soal kustom.</p>';
+            return;
+        }
+
+        listContainer.innerHTML = questions.map((q, index) => `
+            <div class="list-item">
+                <div class="item-details">
+                    <p><strong>Level ${q.levelRequirement}+:</strong> ${q.question}</p>
+                    <!-- --- TAMBAHAN: Tampilkan gambar jika ada --- -->
+                    ${q.image ? `<img src="${q.image}" alt="Question Image">` : ''}
+                    <p><em>Jawaban Benar: ${q.options[q.correctAnswerIndex]}</em></p>
+                </div>
+                <button class="btn-delete" onclick="deleteQuestion(${index})">🗑️ Hapus</button>
+            </div>
+        `).join('');
+    }
+
+    // Tambahkan event listener untuk input gambar
+    document.getElementById('image-upload').addEventListener('change', handleImageUpload);
+
+    document.getElementById('question-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const questionText = document.getElementById('question-text').value.trim();
+        const levelReq = parseInt(document.getElementById('level-req').value);
+        const correctAnswerIndex = parseInt(document.querySelector('input[name="correct-answer"]:checked').value);
+        const options = Array.from(document.querySelectorAll('.answer-input')).map(input => input.value.trim());
+        // --- TAMBAHAN: Ambil data gambar dari input tersembunyi ---
+        const imageData = document.getElementById('image-data').value;
+
+        if (!questionText || !levelReq || options.some(opt => opt === '')) {
+            alert('Semua field harus diisi!');
+            return;
+        }
+
+        // --- TAMBAHAN: Sertakan data gambar ke objek soal ---
+        const newQuestion = { question: questionText, levelRequirement: levelReq, options, correctAnswerIndex, image: imageData };
+        const questions = loadQuestions();
+        questions.push(newQuestion);
+        saveQuestions(questions);
+
+        // Reset form
+        this.reset();
+        document.getElementById('image-preview').style.display = 'none';
+        document.getElementById('image-data').value = '';
+
+        displayQuestions();
+        alert('Soal berhasil ditambahkan!');
+    });
+
+    function deleteQuestion(index) {
+        if (confirm('Apakah Anda yakin ingin menghapus soal ini?')) {
+            const questions = loadQuestions();
+            questions.splice(index, 1);
+            saveQuestions(questions);
+            displayQuestions();
+        }
+    }
+
+    // --- MODIFIKASI: Hapus semua fungsi dan pemanggilan yang terkait dengan Leaderboard ---
+    // function loadLeaderboard() { ... }
+    // function saveLeaderboard(leaderboard) { ... }
+    // function displayLeaderboard() { ... }
+    // function deleteLeaderboardEntry(index) { ... }
+
+    // --- Inisialisasi Halaman ---
+    document.addEventListener('DOMContentLoaded', () => {
+        displayQuestions();
+        // --- MODIFIKASI: Hapus pemanggilan displayLeaderboard() ---
+        // displayLeaderboard();
+    });
+</script>
+
+</body>
+</html>

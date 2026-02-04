@@ -1,0 +1,261 @@
+:root {
+  --primary: #A7C7D9;   /* header & accent */
+  --secondary: #6BA4B8; /* tombol & aktif */
+  --light: #D8E6ED;     /* background utama */
+  --hover: #4D869C;     /* hover */
+  --text: #2F3E46;      /* warna teks umum */
+  --card-bg: #f8f5ee;
+  --white: #fff;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--light);
+  margin: 0;
+  padding: 0;
+  color: var(--text);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  padding: 0.5em;
+  background-color: var(--primary);
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--text);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+header a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 1.3rem;
+  margin-right: 1rem;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem;
+  gap: 1.5rem;
+}
+
+.sidebar {
+  background: var(--white);
+  border: 1px solid #ccc;
+  padding: 1rem;
+  width: 200px;
+  border-radius: 6px;
+}
+
+.sidebar h3 {
+  text-align: center;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar li {
+  background: var(--primary);
+  margin-bottom: 0.4rem;
+  padding: 0.5rem;
+  text-align: center;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.2s;
+  color: var(--text);
+}
+
+.sidebar li a {
+  text-decoration: none;
+  color: var(--dark);
+  display: block; /* klik seluruh area */
+}
+
+.sidebar li:hover {
+  background: var(--hover);
+  color: #fff;
+}
+
+.sidebar .active {
+  background: var(--secondary);
+  color: #fff;
+}
+
+.content {
+  background: var(--white);
+  border: 1px solid #ccc;
+  flex: 1;
+  padding: 1.5rem;
+  max-width: 700px;
+  border-radius: 6px;
+}
+
+.judul-latihan {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+  gap: 0.3rem;
+}
+
+.judul-latihan label {
+  font-weight: 600;
+}
+
+.judul-latihan input {
+  padding: 0.5rem;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+  font-family: inherit;
+  width: 100%;
+}
+
+.content h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  background: var(--primary);
+  padding: 0.5rem;
+  border-radius: 4px;
+  color: var(--text);
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.form-group input[type="text"],
+.form-group input[type="file"],
+.form-group textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.form-group textarea {
+  resize: none;
+}
+
+.options {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.options label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+.save-btn {
+  display: block;
+  margin: 1.5rem auto 0;
+  padding: 0.6rem 1.5rem;
+  background: var(--secondary);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.save-btn:hover {
+  background: var(--hover);
+}
+
+/* --- RESPONSIVE MOBILE --- */
+@media (max-width: 768px) {
+  .content {
+    width: 340px;
+  }
+
+  .container {
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem;
+  }
+
+  .sidebar {
+    order: 2;
+    width: 100%;
+    margin-top: 0;
+    border-radius: 12px;
+    box-shadow: 0 0 4px rgba(0,0,0,0.15);
+    border-color: #bbb;
+  }
+
+  .sidebar h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .sidebar ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+    gap: 1rem;
+    justify-items: center;
+  }
+
+  .sidebar li {
+    width: 25px;
+    height: 25px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    background: var(--white);
+    color: var(--text);
+    border: 2px solid #ccc;
+    transition: 0.2s;
+    overflow: hidden;
+  }
+
+  .sidebar li a {
+    display: block;
+    width: 100%;
+    padding: 0.1rem;
+    text-decoration: none;
+    color: var(--text);
+  }
+
+  .sidebar li:first-child {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: auto;
+    background: var(--white);
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 1rem;
+    padding: 0.6rem 0;
+  }
+
+  .sidebar li.active {
+    background: var(--secondary);
+    color: #fff;
+  }
+
+  .sidebar li:hover {
+    background: var(--hover);
+    color: #fff;
+  }
+}

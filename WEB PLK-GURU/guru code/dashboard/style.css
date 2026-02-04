@@ -1,0 +1,303 @@
+:root {
+    --secondary: #6BA4B8;
+    --light: #D8E6ED;
+    --dark: #2F3E46;
+    --text: #2F3E46;
+    --primary: #A7C7D9;
+    --hover: #4D869C;
+    --card-bg: #f8f5ee;
+  }
+/* Global */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background-color: #ffffff;
+  color: #333;
+}
+
+/* Header */
+.header {
+  background-color: #f4f0fa;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 40px;
+}
+
+.header-left, .header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: #d6c5f7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: bold;
+  color: #333;
+}
+
+.profile-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: #d6c5f7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4b0082;
+  font-size: 20px;
+}
+
+.welcome small {
+  color: #777;
+  font-size: 13px;
+}
+
+/* Main Section */
+.main {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.main h1 {
+  font-size: 2em;
+  font-weight: 700;
+}
+
+.main p {
+  color: #555;
+  margin-bottom: 50px;
+}
+
+/* Card Layout (Inverted Triangle) */
+.cards {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+
+.top-row {
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+}
+
+.bottom-row {
+  display: flex;
+  justify-content: center;
+}
+
+.card {
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  padding: 18px 25px;
+  width: 280px;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.card i {
+  font-size: 35px;
+  color: #4b0082;
+}
+
+.card h3 {
+  font-size: 1.1em;
+  margin: 0;
+}
+
+.card p {
+  font-size: 0.9em;
+  color: #555;
+  margin: 0;
+}
+
+      /* Footer */
+    footer {
+    background-color: var(--primary);
+    color: var(--dark);
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    padding: 40px 20px;
+  }
+
+  .footer-logo img {
+    width: 40px;
+    height: 40px;
+    transform: scale(4);
+    transform-origin: left center;
+  }
+
+  footer .left, footer .right {
+    width: 300px;
+    max-width: 90%;
+    color: var(--dark);
+  }
+
+  footer p {
+    font-size: 0.9em;
+    line-height: 1.6;
+  }
+
+  .socials {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .socials img {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+  }
+
+  .footer-bottom {
+    text-align: center;
+    padding: 10px;
+    font-size: 0.85em;
+    background-color: var(--primary);
+    border-top: 1px solid #CBD7DD;
+    color: var(--dark);
+  }
+
+  
+    @media (max-width: 768px) {
+      .materi-grid {
+        gap: 25px;
+      }
+  
+    }
+
+/* === Popup Profil === */
+.profile-popup {
+  position: absolute;
+  top: 80px;
+  right: 40px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(6px);
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  width: 180px;
+  text-align: center;
+  display: none;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+.profile-popup::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  right: 20px;
+  width: 15px;
+  height: 15px;
+  background: rgba(255, 255, 255, 0.8);
+  transform: rotate(45deg);
+}
+
+.popup-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-icon {
+  font-size: 55px;
+  color: #6a4fb8;
+}
+
+.profile-name {
+  font-weight: 600;
+  color: #333;
+  margin: 5px 0;
+}
+
+.logout-btn {
+  background-color: #c6b2f5;
+  border: 1px solid #b399e6;
+  border-radius: 6px;
+  padding: 6px 14px;
+  color: #4b0082;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.logout-btn:hover {
+  background-color: #bca3f2;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(-10px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+
+/* === Overlay Gelap Saat Popup Aktif === */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8);
+  z-index: 500;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.overlay.show {
+  display: block;
+  opacity: 1;
+}
+
+/* Popup profil lebih tinggi dari overlay */
+.profile-popup {
+  z-index: 1000;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+
+
+
+
+/* Responsif */
+@media (max-width: 768px) {
+  .top-row {
+    flex-direction: column;
+    align-items: center;
+  }
+  .bottom-row {
+    justify-content: center;
+  }
+  .footer-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
